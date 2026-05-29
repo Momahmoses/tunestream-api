@@ -1,0 +1,11 @@
+'use strict';
+const router = require('express').Router();
+const { authenticate } = require('../middleware/auth.middleware');
+const { likeTrack, getLikedTracks, recordPlay, getListeningHistory, getTopCharts, followArtist } = require('../controllers/library.controller');
+router.get('/charts', getTopCharts);
+router.post('/likes', authenticate, likeTrack);
+router.get('/likes', authenticate, getLikedTracks);
+router.post('/play', authenticate, recordPlay);
+router.get('/history', authenticate, getListeningHistory);
+router.post('/follow/:artistId', authenticate, followArtist);
+module.exports = router;

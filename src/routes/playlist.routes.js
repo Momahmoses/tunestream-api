@@ -1,0 +1,10 @@
+'use strict';
+const router = require('express').Router();
+const { authenticate, optionalAuth } = require('../middleware/auth.middleware');
+const { createPlaylist, getPlaylist, addTrackToPlaylist, removeTrackFromPlaylist, getUserPlaylists } = require('../controllers/playlist.controller');
+router.get('/me', authenticate, getUserPlaylists);
+router.post('/', authenticate, createPlaylist);
+router.get('/:playlistId', optionalAuth, getPlaylist);
+router.post('/:playlistId/tracks', authenticate, addTrackToPlaylist);
+router.delete('/:playlistId/tracks/:trackId', authenticate, removeTrackFromPlaylist);
+module.exports = router;
